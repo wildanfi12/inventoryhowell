@@ -87,11 +87,12 @@ async function run() {
     });
     await sleep(2000);
 
-    // Find the button to print SJ-HNI-20261123-001 (PO P826110892-39)
+    // Find the button to print P826110892-72 (Summarecon Mall Bekasi) or P826110892-39
     const openModalRes = await client.send('Runtime.evaluate', {
       expression: `
         (() => {
-          const btn = document.querySelector('button[data-action="print-waybill"][data-id="P826110892-39"]')
+          const btn = document.querySelector('button[data-action="print-waybill"][data-id="P826110892-72"]')
+            || document.querySelector('button[data-action="print-waybill"][data-id="P826110892-39"]')
             || [...document.querySelectorAll('button[data-action="print-waybill"]')][0];
           if (!btn) return { found: false };
           btn.click();
