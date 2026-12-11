@@ -1316,6 +1316,7 @@
   const money=n=>'Rp '+Number(n||0).toLocaleString(currentLang==='en'?'en-US':(currentLang==='zh'?'zh-CN':'id-ID'));
   const date=s=>s?new Date(s+'T00:00:00').toLocaleDateString(currentLang==='en'?'en-US':(currentLang==='zh'?'zh-CN':'id-ID'),{day:'2-digit',month:'short',year:'numeric'}):'-';
   const storeName=id=>data.stores.find(x=>x.code===id)?.name||id;
+  const storeAddress=id=>data.stores.find(x=>x.code===id)?.address||'';
   const DEFAULT_COMPANY_NAME='PT. Jingga Unggul Lohjinawi';
   const isCompanyLikeName=v=>/^\s*(?:pt\.?|cv\.?|ud\.?|pd\.?)\s+/i.test(String(v||'').trim());
   const poBranchName=po=>{if(!po)return '—';const branch=data.stores.find(x=>x.code===po.store);if(branch?.name)return branch.name;const raw=String(po.customerName||'').trim();if(raw&&!isCompanyLikeName(raw))return raw;return po.store||'—'};
